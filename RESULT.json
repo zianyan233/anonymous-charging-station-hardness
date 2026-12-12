@@ -1,0 +1,46 @@
+{
+  "status": "SOLVED",
+  "headline": "Anonymous charging station placement is W[1]-hard at range one and degree four",
+  "source": "https://www.ijcai.org/proceedings/2026/0009.pdf#page=7",
+  "scope": "Joint-parameter complexity question, Section 7 p. 78; not the proposed nonanonymous or bounded-total-travel variants.",
+  "theorems": [
+    "Charging Station Placement is W[1]-hard for c+r+maximum degree, even on connected simple bipartite graphs with range 1, maximum degree 4 and disjoint starts and targets.",
+    "Budget-feasible station sets are in bijection with ordered q-cliques for c=q^2 and q>=3.",
+    "Under ETH there is no f(c) N^o(sqrt(c)) algorithm on this family."
+  ],
+  "lean_files": [
+    "lean/RWires.lean",
+    "lean/RCuts.lean",
+    "lean/RNeighbors.lean",
+    "lean/RSaturation.lean",
+    "lean/RTrace.lean",
+    "lean/RShift.lean",
+    "lean/RComplete.lean",
+    "lean/RGrid.lean",
+    "lean/REncode.lean",
+    "lean/RDecode.lean",
+    "lean/RDegree.lean",
+    "lean/RPath.lean",
+    "lean/RReach.lean",
+    "lean/RExact.lean"
+  ],
+  "verify_cmd": "cd lean && lake exe cache get && lake build Recharge && lake env python3 -B ../verification/replay.py",
+  "kernel": {
+    "version": "4.33.1",
+    "modules": 14,
+    "probes": 61,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0,
+    "scope": "Physical graph, walk and assignment constraints, budget, connectedness, two-coloring, maximum degree upper bound, clique equivalence and placement bijection. Complexity consequences are proved in the paper."
+  },
+  "tests": [
+    "verification/physical.py",
+    "verification/enumeration.py"
+  ],
+  "independent_check": "Independent proof review, clean Lake build and separate physical-graph reachability and matching tests passed. Both supplied Python outputs reproduced byte for byte.",
+  "paper": "paper/main.pdf"
+}

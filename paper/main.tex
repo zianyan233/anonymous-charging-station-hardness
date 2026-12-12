@@ -1,0 +1,208 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=22mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,unicode-math,lmodern,xcolor}
+\definecolor{ink}{RGB}{27,69,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Anonymous charging station placement is W[1]-hard at range one and degree four},pdfauthor={Yuanhongde Wang}}
+\newenvironment{proof}{\par\smallskip\noindent\emph{Proof.}\ }{\hfill\rule{5pt}{5pt}\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\bfseries Anonymous charging station placement is\\ W[1]-hard at range one and degree four}
+\author{Yuanhongde Wang\\[-1pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 2026 \quad\textbar\quad Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A charging station can connect only a bounded number of nearby start and target positions when the range and maximum degree are bounded. This does not make the anonymous placement problem fixed-parameter tractable in the station budget, unless $\mathrm{FPT}=\mathrm{W[1]}$. We give a reduction from $q$-Clique to connected bipartite graphs with disjoint starts and targets, range one, maximum degree four and budget $q^2$. Feasible station sets are in bijection with ordered $q$-cliques. The construction uses alternating paths to transmit decisions through the anonymous assignment rather than through long trips. A common cut, chosen after seeing an arbitrary placement, bounds the progress of every walk. Saturation then forces all stations onto the intended vertices. This answers the joint-parameter question of Das, Hanaka, Melissinos and Ono (IJCAI 2026).
+\end{abstract}
+
+\section{Problem and result}
+
+Let $G$ be a finite undirected graph, $S,T\subseteq V(G)$ with $|S|=|T|=k$, and $r,c$ positive integers. Choose at most $c$ vertices $C$ as stations. A walk may be split into consecutive pieces of length at most $r$ if each join is in $C$. A placement is feasible when there is a bijection $f:S\to T$ such that each $s$ has such a walk to $f(s)$. The choice of bijection is unrestricted. Travel time, conflicts between agents, aggregate distance and station capacity are not constraints. Stations may be placed anywhere, including in $S\cup T$. This is the decision problem of \cite[Sections 1.1--1.2]{das}. We use only the case $r=1$, $S\cap T=\varnothing$: a legal walk then has positive length and every internal vertex belongs to $C$. Indeed, all internal positions must be joins, and conversely we may split at every edge. Repeated vertices are allowed. This specialization also agrees with the reachability graph and matching criterion of \cite[Section 3, Lemmas 1--2]{das}.
+
+Das et al.\ \cite[Section 7, p.~78]{das} ask about parameterizing by $c$, $r$ and the maximum degree $\Delta$ jointly. Their Theorem~2 already gives NP-hardness at $r=1$ on bipartite graphs of maximum degree four, but does not bound the budget in terms of a hard parameter. Their Theorem~3 gives $\mathrm{W[2]}$-hardness for the budget even at $r=1$, but with unbounded degree. The structural parameterizations in their Theorems~4 and~5 do not control all three quantities simultaneously. The number of agents, which by their Theorem~6 is itself a tractable parameter, will be large.
+
+\begin{theorem}\label{thm:main}
+Charging Station Placement is $\mathrm{W[1]}$-hard parameterized by $c+r+\Delta$, even on connected simple bipartite graphs of maximum degree four with $r=1$ and disjoint starts and targets. More precisely, from a simple graph $F$ and $q\ge 3$ one can construct such an instance with $c=q^2$ in fixed-parameter time, whose budget-feasible station sets are in bijection with the ordered $q$-cliques of $F$.
+\end{theorem}
+
+\begin{corollary}\label{cor:eth}
+Unless $\mathrm{FPT}=\mathrm{W[1]}$, there is no fixed-parameter algorithm for the joint parameter. Under the Exponential Time Hypothesis there is no algorithm on these instances with running time $f(c)N^{o(\sqrt c)}$ for any computable $f$, with $N=|V(G)|$.
+\end{corollary}
+
+The distinction from a covering problem is that a local station can release one target and consume another, displacing a long chain of \emph{other} agents. We first force these displacements to follow prescribed levels, without assuming that stations lie at junctions.
+
+\section{The construction}
+
+Write $[q]=\{0,\ldots,q-1\}$. Delete isolated vertices from $F$. If no vertices remain, use $K_2$ instead. Since $q\ge 3$, this does not change any ordered $q$-clique. Continue to call the graph $F$, with vertex set $X$, $n=|X|$, and symmetric irreflexive adjacency relation $R$. In particular, $X$ is nonempty and every vertex has a neighbor.
+
+\paragraph{Tiles and wires.}
+Use $q$ rows and $q$ columns. At cell $(i,j)\in[q]^2$ make one hub for each allowed tile $(i,j,x,y)$, with $x,y\in X$, where
+\[
+   x=y\quad\text{if }i=j,\qquad R(x,y)\quad\text{if }i\ne j.
+\]
+Write $H$ for the set of hubs. Each row or column is a line. Along a line of index $a$, positions $p=0,\ldots,q$ denote cuts between cells, including the two ends. At each end put one unlabelled wire. At each internal cut put one wire for each label in $X$. A wire $w$ at position $p$ has level $\ell(w)=a+p$. Wires on different lines, including a row and a column of the same index, are distinct.
+
+Each hub $h=(i,j,x,y)$ has two channels, one in row $i$ at cell position $j$ with label $x$ and one in column $j$ at cell position $i$ with label $y$. A channel at cell position $p$ uses the wire at cut $p$ as input and the wire at cut $p+1$ as output, taking its own label except at an unlabelled end. Thus for $d(h)=i+j$,
+\begin{equation}\label{eq:levels}
+   \ell(\text{either input})=d(h),\qquad
+   \ell(\text{either output})=d(h)+1.
+\end{equation}
+The words input and output specify attachment sites, not directions on edges.
+
+\paragraph{Physical graph.}
+Set
+\[
+    c=q^2,\qquad m=2|H|,\qquad L=2m+c+3 .
+\]
+Each wire is its own alternating path in the order
+\[
+   T_0,\ S_0,\ T_1,\ S_1,\ \ldots,\ T_L,\ S_L .
+\]
+Delete $T_0$ except on last wires (cut $q$); delete $S_L$ except on first wires (cut $0$). These deletions are independent. Subscripts are local to a wire. All $S$-vertices form the start set and all $T$-vertices the target set. A hub is neither. Every wire contains the $L$ pairs $S_i,T_{i+1}$ for $0\le i<L$.
+
+Give the $m$ channels distinct indices $z=0,\ldots,m-1$ in any order. For each channel at hub $h$ add the two undirected edges
+\begin{equation}\label{eq:ports}
+    h\,S_z\quad\text{on its input wire},\qquad
+    h\,T_{m+c+2+z}\quad\text{on its output wire}.
+\end{equation}
+Call these path vertices input and output contacts. All contacts of the same kind are distinct, and every input index is smaller than every output index. There are no other vertices or edges.
+
+\begin{lemma}\label{lem:graph}
+The graph is simple, bipartite, connected and has maximum degree four. If $W$ denotes the number of wires, then
+\[
+   W=2q(2+(q-1)n),\qquad k=WL+2q,\qquad N=2k+|H|.
+\]
+\end{lemma}
+\begin{proof}
+Each path vertex has at most one extra edge; hubs have four distinct neighbors. Color a start on wire $w$ by $\ell(w)$ modulo two, a target by $\ell(w)+1$ modulo two and a hub by $d(h)+1$ modulo two. Equations~\eqref{eq:levels} and~\eqref{eq:ports} give proper coloring. At least one hub exists.
+
+For each prescribed label on either axis of any cell there is an allowed tile: on the diagonal use equality, and off the diagonal use a neighbor and symmetry. Thus on each line, fixing a label, the entire chain of consecutive wires with this label and both unlabelled ends is connected via hubs. As the chains share the first wire, all wires of that line are connected to one another. Every row meets every column at a hub, and every hub is attached. Counting the regular pairs and the extra vertex at each end of every line gives the size formulas. The wires alone have $2k-W$ edges; the hub contacts add $4|H|$ more.
+\end{proof}
+
+\section{A cut that works against arbitrary stations}
+
+A walk from a start on $w$ to a target on $w'$ has gain $\ell(w')-\ell(w)$. For \emph{any} bijection between the two sides, the sum of the gains is
+\begin{equation}\label{eq:gain}
+   \sum_{t\in T}\ell(w_t)-\sum_{s\in S}\ell(w_s)
+     = \sum_{\text{lines }a} ((a+q)-a) = 2q^2=2c ,
+\end{equation}
+where $w_v$ is the wire containing $v$. The $L$ regular pairs per wire cancel. One cannot assume a priori that reaching many levels would require many stations on a single independent route: several routes may reuse a station.
+
+\begin{lemma}[Common cut]\label{lem:cut}
+For any $C\subseteq V(G)$ of size at most $c$, every legal start-to-target walk has gain at most one.
+\end{lemma}
+\begin{proof}
+Among $m+1,\ldots,m+c+1$ choose an index $b$ for which no $S_b$ and no $T_b$ on \emph{any} wire is in $C$. Such an index exists because each station forbids at most one index. Give the vertices auxiliary integer values
+\[
+ \begin{array}{c|c}
+    S_i\ \text{on }w & \ell(w)+\mathbf 1[i<b]\\
+    T_i\ \text{on }w & \ell(w)+\mathbf 1[i\le b]\\
+    h\in H            & d(h)+1 .
+ \end{array}
+\]
+The two types of hub edges preserve the value: the start contacts are early and the target contacts late. On a path, $S_iT_{i+1}$ always preserves the value, as does $T_iS_i$ except when $i=b$. The sole exceptional edge of each wire has both endpoints outside $C$. In any legal walk of at least two edges every edge has an internal position as an endpoint; hence none of the exceptional edges can occur. The auxiliary value is therefore constant on such a walk. Its original level can rise by at most one. A one-edge walk connects a start and a target on the same wire, with gain zero.
+\end{proof}
+
+\begin{lemma}[Saturation]\label{lem:sat}
+Every budget-feasible station set consists of exactly $c$ hubs. In any witnessing assignment each selected hub uses its two input starts and both output targets, and all other assignments use a single wire edge.
+\end{lemma}
+\begin{proof}
+Fix the assignment and a legal walk for every start. There are at least $2c$ gaining starts by \eqref{eq:gain} and Lemma~\ref{lem:cut}. Every such walk has at least two edges, so its first neighbor is a station. Starts are independent; the first station is a non-start, and any non-start has at most two start neighbors. Charging each gaining start to that first station gives
+\[
+    2c\le \#\{\text{gaining starts}\}\le 2(|C|-|C\cap S|)\le 2c .
+\]
+In particular $C\cap S=\varnothing$ and $|C|=c$.
+
+Now assign a non-start the unshifted value $\ell(w)$ if it is a target on $w$, or $d(h)+1$ if it is a hub $h$. Edges between non-starts preserve this value. After the first step of any chosen walk there are only non-starts, since internal vertices are stations and the final vertex is a target. If the first step reaches a target, its value already equals the level of the originating start, so the walk cannot gain. Consequently all $2c$ gaining starts have a selected hub as first neighbor. Each hub has just two start neighbors, so $|C\cap H|=c$ and both start contacts at every selected hub are used.
+
+There are no hub-to-hub edges. As only hubs are selected, a walk of more than one edge has the form start--hub--target. Injectivity forces those two starts to exhaust the hub's two target contacts. All other assignments are direct.
+\end{proof}
+
+\section{Reading and realizing an ordered clique}
+
+A wire \emph{sends} if it contains an input contact of a selected hub and \emph{receives} if it contains an output contact of a selected hub. These definitions make no assumption about which of the two outputs an individual agent uses.
+
+\begin{lemma}\label{lem:trace}
+In every budget-feasible placement each line has exactly one selected tile at every cell position, with the same label along the whole line.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:sat}, on each wire the starts and targets not used by selected hubs must match locally. A first wire must send, since it has $L+1$ starts and only $L$ targets. An internal wire that receives must send: at least one target is already occupied, so there are not enough targets left for all $L$ starts if none leaves.
+
+Begin at a first wire. A selected hub taking its input there occupies the first cell of the line. Its output lies on the next wire, with the selected label when that cut is internal. This wire must in turn send, at the next cell with that same label. Repeating gives a chain along each line. The row chains alone cover all $q^2$ cells. There are exactly $q^2$ selected hubs in all, each in a single cell, so there is precisely one per cell. Thus the column chains use the very same hubs, proving consistency on both axes.
+\end{proof}
+
+Write $x_i$ for the labels obtained in the rows and $y_j$ for the labels in the columns. The diagonal forces $x_i=y_i$. Off the diagonal $R(x_i,x_j)$ holds, so by irreflexivity all $x_i$ are distinct. The placement is therefore exactly
+\begin{equation}\label{eq:placement}
+      C(x)=\{(i,j,x_i,x_j):i,j\in[q]\}
+\end{equation}
+for an ordered $q$-clique $x$. The diagonal recovers $x$ from $C(x)$.
+
+\begin{lemma}\label{lem:realize}
+For every ordered $q$-clique $x$, the set $C(x)$ is a feasible placement.
+\end{lemma}
+\begin{proof}
+At each selected hub pair its two input contacts to its two outputs in the corresponding channels, using two-edge walks. Each input or output is used at most once. On a line, just one label is active. An inactive internal wire matches $S_i$ to $T_{i+1}$ for $0\le i<L$.
+
+On each active wire, one start $S_a$ has been used unless the wire is last; in that last case put $a=-1$. One target $T_b$ has been used unless the wire is first; in that first case put $b=L+1$. We always have $a<b$ by \eqref{eq:ports}. For each remaining start $S_i$ use
+\[
+         S_i \longmapsto
+       \begin{cases}
+          T_i,&a<i<b,\\
+          T_{i+1},&\text{otherwise}.
+       \end{cases}
+\]
+The target indices used in the three consecutive ranges are $1,\ldots,a$, then $a+1,\ldots,b-1$, then $b+1,\ldots,L$, ignoring empty ranges. When $a=-1$ the middle range begins at the extra $T_0$; when $b=L+1$ it ends at $T_L$ and uses the extra $S_L$. Thus all and only the remaining targets are covered once. Each of these assignments traverses one edge.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:eth}.}
+The two lemmas and \eqref{eq:placement} give a bijection between station sets and ordered cliques. This counts station sets, not matchings or walks. In particular the number of budget-feasible sets is $q!$ times the number of unordered $q$-cliques. By Lemma~\ref{lem:graph}, $|H|\le q^2n^2$ and $L=4|H|+q^2+3$, both vertex and edge counts are $O(q^4 n^3)$. For example, scan all $q^2 n^2$ tile candidates using the adjacency matrix, number the channels, and list each wire and its edges in order before adjoining the hub edges. The listing takes $O(q^4 n^3)$ word operations after preprocessing and $O(q^4n^3\log(qn))$ output bits with integer identifiers. The parameter is $q^2+5$, independent of $n$. The preprocessing takes polynomial time in the original input, adds at most two vertices and does not alter the clique count. Restricting to $q\ge3$ loses no hardness since smaller cases are decidable in polynomial time. Thus the standard $\mathrm{W[1]}$-hardness of parameterized Clique \cite{df} gives the result. For the time bound, the proposed algorithm would run in time $f(q^2)(O(q^4 n^3))^{o(q)}$ after the reduction, giving an algorithm of time $g(q)n^{o(q)}$ for Clique, contrary to its ETH lower bound \cite{chen}. \hfill\rule{5pt}{5pt}
+
+\section{Proof and verification boundary}
+
+The formal proof uses the actual finite graph rather than a model in which charger sites are restricted or paths are directed. The two sides are disjoint tagged copies of one finite set; a permutation of that set is exactly a start-to-target bijection. The graph has every edge of the alternating paths and precisely the contacts in \eqref{eq:ports}. The constructor for extending a walk adds a charged internal vertex, permitting arbitrary walks without any simplicity bound.
+
+\begin{center}
+\begin{tabular}{@{}lp{.54\linewidth}@{}}
+\textbf{Lean modules}&\textbf{Content}\\ \hline
+\texttt{RWires}, \texttt{RCuts} & Physical graph and walk semantics; common cut.\\
+\texttt{RNeighbors}, \texttt{RSaturation} & First-hop bounds and forced hub saturation.\\
+\texttt{RTrace}, \texttt{RShift}, \texttt{RComplete} & Wire propagation and a total bijective assignment.\\
+\texttt{RGrid}, \texttt{REncode}, \texttt{RDecode} & Balanced grid; clique placement and readback.\\
+\texttt{RDegree}, \texttt{RPath}, \texttt{RReach} & Degree, coloring and connectivity of the actual graph.\\
+\texttt{RExact} & Equivalence of finite types, decision iff and assembled graph theorem.
+\end{tabular}
+\end{center}
+
+In the namespace \texttt{Recharge.Grid}, the theorem \texttt{hard\_instance} assumes a finite nonempty symmetric irreflexive input without isolated vertices, precisely the post-preprocessing setting. The term \texttt{correspondence} gives the placement bijection. The Lean development checks the combinatorial reduction, not the external hardness theorems, machine running times or a formal theory of parameterized complexity.
+
+\paragraph{A small instance.}
+For $q=3$ and $F=K_3$, each diagonal cell has three choices and each off-diagonal cell six, so $|H|=45$, $L=192$ and $W=48$. There are $9\,222$ agents on $18\,489$ vertices but only nine stations. The six feasible placements are distinguished by their diagonal hubs. If one edge of $F$ is removed, there are still choices at all nine cells but no feasible placement. For example, fixing different diagonal labels now forces an absent edge at some off-diagonal cell. Repeated diagonal labels would force a loop.
+
+\paragraph{Independent finite checks.}
+The physical verification constructs adjacency lists, with no privileged set of permitted charging sites. A direct start--target edge is always available. For a non-direct walk the internal vertices lie in a single connected component of the graph induced by $C$. Conversely, adjacency of both endpoints to such a component suffices for a walk, even if an endpoint is itself a station. This gives the exact allowed pairs without listing walks. The verifier tests for a perfect matching by augmenting paths, without prescribing channels. In particular it tests placements with stations on the alternating paths, not just choices of one tile per cell. A separate enumeration checks the propagation and counting constraints on small input graphs. The finite tests are not used to infer the universal result. AI assistance was used in exploration, formalization, testing and drafting.
+
+The conclusion concerns the joint-parameter question for anonymous agents. It does not assert membership in $\mathrm{W[1]}$ or settle variants prescribing the matching or a total travel bound.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{das} A.~K.~Das, T.~Hanaka, N.~Melissinos and H.~Ono.
+Charging Station Placement for Anonymous Mobile Agents: A Parameterized Complexity Perspective.
+\emph{IJCAI 2026}, pp.~72--80.
+\href{https://doi.org/10.24963/ijcai.2026/9}{doi:10.24963/ijcai.2026/9}.
+
+\bibitem{df} R.~G.~Downey and M.~R.~Fellows.
+Fixed-parameter tractability and completeness II: On completeness for W[1].
+\emph{Theoretical Computer Science} 141 (1995), 109--131.
+\href{https://doi.org/10.1016/0304-3975(94)00097-3}{doi:10.1016/0304-3975(94)00097-3}.
+
+\bibitem{chen} J.~Chen, X.~Huang, I.~A.~Kanj and G.~Xia.
+Strong computational lower bounds via parameterized complexity.
+\emph{Journal of Computer and System Sciences} 72 (2006), 1346--1367.
+\href{https://doi.org/10.1016/j.jcss.2006.04.007}{doi:10.1016/j.jcss.2006.04.007}.
+\end{thebibliography}
+\end{document}
+

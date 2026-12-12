@@ -1,0 +1,163 @@
+{
+  "cases": [
+    {
+      "agents": 80,
+      "budget": 2,
+      "checks": 13204,
+      "contains_hub": 323,
+      "contains_start": 9800,
+      "contains_target": 9800,
+      "dual_reachability": 777,
+      "positive": 1,
+      "test": "two-stage spine: all vertex subsets within budget",
+      "unique_positive": 1,
+      "vertices": 162
+    },
+    {
+      "agents": 50,
+      "budget": 1,
+      "checks": 103,
+      "contains_hub": 2,
+      "contains_start": 50,
+      "contains_target": 50,
+      "dual_reachability": 103,
+      "positive": 2,
+      "test": "q1-K2: all vertex subsets within budget",
+      "unique_positive": 2,
+      "vertices": 102
+    },
+    {
+      "agents": 628,
+      "budget": 4,
+      "checks": 163,
+      "contains_hub": 162,
+      "dual_reachability": 2,
+      "positive": 2,
+      "test": "q2-K2: all hub subsets within budget",
+      "unique_positive": 2,
+      "vertices": 1264
+    },
+    {
+      "agents": 628,
+      "budget": 4,
+      "checks": 70336,
+      "contains_hub": 70336,
+      "contains_start": 35168,
+      "contains_target": 35168,
+      "dual_reachability": 213,
+      "test": "q2-K2: every three hubs plus one nonhub",
+      "unique_positive": 0,
+      "vertices": 1264
+    },
+    {
+      "agents": 1264,
+      "budget": 4,
+      "checks": 1471,
+      "contains_hub": 1470,
+      "dual_reachability": 14,
+      "positive": 4,
+      "test": "q2-P3: all hub subsets within budget",
+      "unique_positive": 4,
+      "vertices": 2542
+    },
+    {
+      "agents": 1584,
+      "budget": 4,
+      "checks": 4048,
+      "contains_hub": 4047,
+      "dual_reachability": 36,
+      "positive": 6,
+      "test": "q2-K3: all hub subsets within budget",
+      "unique_positive": 6,
+      "vertices": 3186
+    },
+    {
+      "agents": 3030,
+      "budget": 9,
+      "checks": 512,
+      "contains_hub": 512,
+      "dual_reachability": 10,
+      "test": "q3-K2: all one-per-cell choices",
+      "unique_positive": 0,
+      "vertices": 6078
+    },
+    {
+      "agents": 6918,
+      "budget": 9,
+      "checks": 120,
+      "contains_hub": 82,
+      "contains_start": 40,
+      "contains_target": 40,
+      "dual_reachability": 3,
+      "test": "q3-P3 standard: positives, perturbations and controls",
+      "unique_positive": 0,
+      "vertices": 13869
+    },
+    {
+      "agents": 6918,
+      "budget": 9,
+      "checks": 120,
+      "contains_hub": 82,
+      "contains_start": 40,
+      "contains_target": 40,
+      "dual_reachability": 3,
+      "test": "q3-P3 reverse: positives, perturbations and controls",
+      "unique_positive": 0,
+      "vertices": 13869
+    },
+    {
+      "agents": 6918,
+      "budget": 9,
+      "checks": 120,
+      "contains_hub": 82,
+      "contains_start": 40,
+      "contains_target": 40,
+      "dual_reachability": 3,
+      "test": "q3-P3 scrambled: positives, perturbations and controls",
+      "unique_positive": 0,
+      "vertices": 13869
+    },
+    {
+      "agents": 9222,
+      "budget": 9,
+      "checks": 342,
+      "contains_hub": 303,
+      "contains_start": 94,
+      "contains_target": 94,
+      "dual_reachability": 8,
+      "positive": 6,
+      "test": "q3-K3 standard: positives, perturbations and controls",
+      "unique_positive": 6,
+      "vertices": 18489
+    },
+    {
+      "agents": 9222,
+      "budget": 9,
+      "checks": 342,
+      "contains_hub": 303,
+      "contains_start": 94,
+      "contains_target": 94,
+      "dual_reachability": 8,
+      "positive": 6,
+      "test": "q3-K3 reverse: positives, perturbations and controls",
+      "unique_positive": 6,
+      "vertices": 18489
+    },
+    {
+      "agents": 9222,
+      "budget": 9,
+      "checks": 342,
+      "contains_hub": 303,
+      "contains_start": 94,
+      "contains_target": 94,
+      "dual_reachability": 8,
+      "positive": 6,
+      "test": "q3-K3 scrambled: positives, perturbations and controls",
+      "unique_positive": 6,
+      "vertices": 18489
+    }
+  ],
+  "dual_reachability_checks": 1188,
+  "graphs": 12,
+  "total_checks": 91223
+}

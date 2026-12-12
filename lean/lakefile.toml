@@ -1,0 +1,13 @@
+name = "anonymous_charging"
+version = "1.0.0"
+defaultTargets = ["Recharge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Recharge"
+roots = ["RWires","RCuts","RNeighbors","RSaturation","RTrace","RShift","RComplete","RGrid","REncode","RDecode","RDegree","RPath","RReach","RExact"]
+leanOptions = {warningAsError = true}

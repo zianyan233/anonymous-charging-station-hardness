@@ -1,0 +1,60 @@
+{
+  "exhaustive": {
+    "clique_subsets": 1395,
+    "empty_remainders": 6,
+    "input_graphs": 1100,
+    "ordered_solutions": 9942,
+    "reductions": 3300
+  },
+  "pressure": [
+    {
+      "edges": 1,
+      "n": 2,
+      "positive": 2,
+      "q": 2,
+      "scope": "every hub subset within budget",
+      "tests": 163
+    },
+    {
+      "edges": 2,
+      "n": 3,
+      "positive": 4,
+      "q": 2,
+      "scope": "every hub subset within budget",
+      "tests": 1471
+    },
+    {
+      "edges": 3,
+      "n": 3,
+      "positive": 6,
+      "q": 2,
+      "scope": "every hub subset within budget",
+      "tests": 4048
+    },
+    {
+      "edges": 1,
+      "n": 2,
+      "positive": 0,
+      "q": 3,
+      "scope": "every hub subset within budget",
+      "tests": 155382
+    },
+    {
+      "edges": 2,
+      "n": 3,
+      "positive": 0,
+      "q": 3,
+      "scope": "one per cell",
+      "tests": 110592
+    },
+    {
+      "edges": 3,
+      "n": 3,
+      "positive": 6,
+      "q": 3,
+      "scope": "one per cell",
+      "tests": 1259712
+    }
+  ],
+  "total_pressure_tests": 1531368
+}

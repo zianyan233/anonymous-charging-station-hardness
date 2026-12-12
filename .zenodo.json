@@ -1,0 +1,14 @@
+{
+  "title": "Anonymous charging station placement is W[1]-hard at range one and degree four",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>Anonymous Charging Station Placement is W[1]-hard with range one and maximum degree four on connected bipartite graphs, answering the joint-parameter question in IJCAI 2026 article 9, §7. The construction gives a one-to-one correspondence with ordered cliques.</p><p>14 Lean 4.33.1 modules and 61 standard-only probes prove the physical graph construction and exact correspondence. Independent clean build and exact reachability-and-matching replay passed.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "version": "1.0.0"
+}
