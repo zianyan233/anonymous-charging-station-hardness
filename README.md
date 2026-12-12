@@ -1,5 +1,7 @@
 # Anonymous charging station placement is W[1]-hard at range one and degree four
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136295.svg)](https://doi.org/10.5281/zenodo.25136295)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · December 2026 · Research preprint
 
 [Paper](paper/main.pdf) · [TeX](paper/main.tex) · [Graph theorem](lean/RExact.lean#L86) · [Audit and assumptions](AUDIT.md) · [Exact replay](verification/replay.txt)

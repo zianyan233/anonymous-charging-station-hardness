@@ -15,5 +15,6 @@
   "tex": "paper/main.tex",
   "abstract": "Anonymous Charging Station Placement is W[1]-hard with range one and maximum degree four on connected bipartite graphs, answering the joint-parameter question in IJCAI 2026 article 9, §7. The construction gives a one-to-one correspondence with ordered cliques.",
   "verification": "14 Lean 4.33.1 modules and 61 standard-only probes prove the physical graph construction and exact correspondence. Independent clean build and exact reachability-and-matching replay passed.",
-  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+  "doi": "10.5281/zenodo.25136295"
 }
